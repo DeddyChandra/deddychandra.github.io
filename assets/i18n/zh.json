@@ -208,7 +208,7 @@
   },
   "calendar": {
     "title": "农历倒计时",
-    "subtitle": "两个我一直关注的农历日子 — 春节和大峰祖师圣诞。日期全部由农历推算得出,并非写死,过去的会自动消失,列表自动往后滚动。",
+    "subtitle": "我关注的五个日子，直接依据农历与节气推算——春节、宋大峰祖师圣诞、清明、端午节（肉粽）和冬至（汤圆）。日期均为计算得出，没有写死，列表会自动往后滚动。",
     "tz": "所有时间均为西印尼时间 WIB (UTC+7) · 雅加达",
     "cny_eyebrow": "// 节日 01",
     "cny_name": "春节",
@@ -228,7 +228,20 @@
     "df_nth_fmt": "第{n}个圣诞",
     "today_cny": "新年快乐 — 就是今天!",
     "today_df": "大峰祖师圣诞 — 就是今天!",
-    "how": "<strong>实现方式:</strong>日期在页面加载时由 <a href=\"https://github.com/6tail/lunar-javascript\" target=\"_blank\" rel=\"noopener\">lunar-javascript</a> 推算 — 春节为<code>农历正月初一</code>,大峰祖师圣诞为<code>农历十月廿九</code>。没有任何写死的日期,已过去的自动移除,并始终显示未来十次。倒计时目标为各日期的 <code>00:00 WIB</code>,与你设备的时区无关。"
+    "how": "<strong>原理：</strong>页面加载时用 <a href=\"https://github.com/6tail/lunar-javascript\" target=\"_blank\" rel=\"noopener\">lunar-javascript</a> 推算日期——春节是<code>农历 1/1</code>，端午节是<code>农历 5/5</code>，大峰祖师圣诞是<code>农历 10/29</code>，清明和冬至则是同名的<code>节气</code>（以北京时间历法为准）。没有任何写死的日期，已过去的会自动从列表中消失，未来十年始终向后滚动。倒计时以每个日期的 <code>00:00 WIB</code> 为目标，与设备时区无关。",
+    "term_fmt": "{zh} · 二十四节气",
+    "qm_eyebrow": "// 节日 03",
+    "qm_name": "清明节",
+    "qm_note": "<strong>清明</strong>是二十四节气之一，在阳历 4 月 4 日或 5 日，约在春分后 15 天。家人扫墓、整理祖坟，供奉食物与香火，缅怀逝去的亲人——印尼的福建、潮州社群称之为「Ceng Beng」。这也是踏青放风筝的时节。清明依太阳而定，日期几乎不变。",
+    "qm_today": "清明 — 就是今天！",
+    "dw_eyebrow": "// 节日 04",
+    "dw_name": "端午节（肉粽）",
+    "dw_note": "<strong>端午节</strong>在农历五月初五（闽南语称「Peh Cun」）。人们赛龙舟，纪念诗人<strong>屈原</strong>，并吃用竹叶包裹的糯米粽子——<strong>肉粽</strong>，内馅有猪肉、香菇与咸蛋黄。",
+    "dw_today": "端午节快乐 — 就是今天！",
+    "dz_eyebrow": "// 节日 05",
+    "dz_name": "冬至节（汤圆）",
+    "dz_note": "<strong>冬至</strong>是冬天的至点，一年中白昼最短的一天，在阳历 12 月 21 日或 22 日。一家人团聚吃<strong>汤圆</strong>——糯米丸子配甜姜汤，圆圆代表团圆——据说吃了汤圆就长了一岁。此时阴气最盛，阳气开始回升。",
+    "dz_today": "冬至快乐 — 就是今天！"
   },
   "games": {
     "eyebrow": "// 游戏",
