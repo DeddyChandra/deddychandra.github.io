@@ -208,7 +208,7 @@
   },
   "calendar": {
     "title": "Lunar countdown",
-    "subtitle": "Two dates I keep an eye on, tracked straight off the Chinese lunar calendar — Chinese New Year and the birthday of Song Dafeng Zushi. Dates are computed, never hardcoded, so the list rolls forward on its own.",
+    "subtitle": "Five dates I keep an eye on, tracked straight off the Chinese lunar calendar and solar terms — Chinese New Year, the birthday of Song Dafeng Zushi, Qingming, the Dragon Boat (bakcang) Festival and Dongzhi (tang yuan). Dates are computed, never hardcoded, so the lists roll forward on their own.",
     "tz": "All times in WIB (UTC+7) · Jakarta",
     "cny_eyebrow": "// festival 01",
     "cny_name": "Chinese New Year",
@@ -242,7 +242,20 @@
     },
     "today_cny": "新年快乐 — it's today!",
     "today_df": "大峰祖师圣诞 — it's today!",
-    "how": "<strong>How this works:</strong> dates are derived at page load with <a href=\"https://github.com/6tail/lunar-javascript\" target=\"_blank\" rel=\"noopener\">lunar-javascript</a> — Chinese New Year is <code>lunar 1/1</code>, 大峰祖师圣诞 is <code>lunar 10/29</code>. Nothing is hardcoded, so occurrences that have already passed drop off the list automatically and the next ten always roll forward. Countdowns target <code>00:00 WIB</code> of each date regardless of your device timezone."
+    "how": "<strong>How this works:</strong> dates are derived at page load with <a href=\"https://github.com/6tail/lunar-javascript\" target=\"_blank\" rel=\"noopener\">lunar-javascript</a> — Chinese New Year is <code>lunar 1/1</code>, 端午节 is <code>lunar 5/5</code>, 大峰祖师圣诞 is <code>lunar 10/29</code>, and 清明 and 冬至 are the <code>solar terms</code> of those names (date per the Beijing-time calendar). Nothing is hardcoded, so occurrences that have already passed drop off the list automatically and the next ten always roll forward. Countdowns target <code>00:00 WIB</code> of each date regardless of your device timezone.",
+    "term_fmt": "{zh} · Solar term",
+    "qm_eyebrow": "// festival 03",
+    "qm_name": "Qingming (Ceng Beng)",
+    "qm_note": "<strong>清明</strong> is one of the 24 solar terms, landing on 4 or 5 April, about 15 days after the spring equinox. Families sweep and tidy ancestral graves, make offerings of food and incense, and remember those who have passed — <em>Ceng Beng</em> to Hokkien and Teochew communities in Indonesia. It is also a time for spring outings and kites. It follows the sun rather than the moon, so the date barely moves.",
+    "qm_today": "清明 — it's today!",
+    "dw_eyebrow": "// festival 04",
+    "dw_name": "Dragon Boat Festival (Bakcang)",
+    "dw_note": "<strong>端午节</strong> falls on the 5th day of the 5th lunar month (<em>Peh Cun</em> in Hokkien). Dragon boats race in memory of the poet-minister <strong>Qu Yuan (屈原)</strong>, and sticky rice dumplings wrapped in bamboo leaves are eaten — <strong>bakcang (肉粽)</strong>, filled with pork, mushroom and salted egg yolk.",
+    "dw_today": "端午节快乐 — it's today!",
+    "dz_eyebrow": "// festival 05",
+    "dz_name": "Dongzhi Festival (Tang Yuan)",
+    "dz_note": "<strong>冬至</strong> is the winter solstice, the shortest day of the year, on 21 or 22 December. Families gather to eat <strong>tang yuan (汤圆)</strong> — glutinous rice balls in sweet ginger soup, round for reunion — and it is said everyone grows a year older. Yin is at its peak and yang begins to return.",
+    "dz_today": "冬至快乐 — it's today!"
   },
   "games": {
     "eyebrow": "// games",

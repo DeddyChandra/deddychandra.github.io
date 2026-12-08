@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lunar Calendar Countdown — Deddy Chandra</title>
-  <meta name="description" content="Live countdown to Chinese New Year (春节) and the birthday of Song Dafeng Zushi (大峰祖师圣诞, 农历十月廿九), computed from the Chinese lunar calendar. All times in WIB (UTC+7)." />
+  <meta name="description" content="Live countdown to Chinese New Year (春节) and the birthday of Song Dafeng Zushi (大峰祖师圣诞, 农历十月廿九), computed from the Chinese lunar calendar, plus Qingming, Dragon Boat (bakcang) and Dongzhi (tang yuan). All times in WIB (UTC+7)." />
   <meta name="theme-color" content="#07090f" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -129,6 +129,49 @@
         radial-gradient(55% 45% at 78% 12%, rgba(212, 175, 118, 0.3) 0%, transparent 70%),
         radial-gradient(45% 35% at 8% 90%, rgba(86, 160, 168, 0.2) 0%, transparent 70%);
     }
+
+    /* --- Card 3: 清明 (rain-washed willow green) --- */
+    .cal-qm .cal-bg { background: radial-gradient(120% 90% at 20% 0%, #3f6b5a 0%, #2a4d41 45%, #15291f 100%); }
+    .cal-qm .cal-bg-pattern {
+      /* thin slanted spring rain */
+      background-image: repeating-linear-gradient(105deg, rgba(210, 240, 225, 0.09) 0 1px, transparent 1px 18px);
+    }
+    .cal-qm .cal-bg-glow {
+      background:
+        radial-gradient(55% 40% at 80% 8%, rgba(190, 235, 200, 0.28) 0%, transparent 70%),
+        radial-gradient(45% 35% at 10% 95%, rgba(120, 190, 170, 0.2) 0%, transparent 70%);
+    }
+
+    /* --- Card 4: 端午节 (bamboo-leaf jade / dragon-boat gold) --- */
+    .cal-dw .cal-bg { background: radial-gradient(120% 90% at 85% 0%, #0f6b46 0%, #0a4c33 45%, #052a1c 100%); }
+    .cal-dw .cal-bg-pattern {
+      /* woven bamboo-leaf diamonds, like the cord around a zongzi */
+      background-image:
+        linear-gradient(45deg, transparent 47%, rgba(240, 205, 120, 0.09) 47% 53%, transparent 53%),
+        linear-gradient(-45deg, transparent 47%, rgba(240, 205, 120, 0.09) 47% 53%, transparent 53%);
+      background-size: 30px 30px;
+    }
+    .cal-dw .cal-bg-glow {
+      background:
+        radial-gradient(55% 40% at 20% 8%, rgba(240, 205, 120, 0.26) 0%, transparent 70%),
+        radial-gradient(45% 35% at 90% 95%, rgba(90, 210, 150, 0.18) 0%, transparent 70%);
+    }
+
+    /* --- Card 5: 冬至 (winter-night plum / warm tang yuan glow) --- */
+    .cal-dz .cal-bg { background: radial-gradient(120% 90% at 15% 0%, #3b2a5a 0%, #271b42 45%, #130c25 100%); }
+    .cal-dz .cal-bg-pattern {
+      /* round dumplings drifting like snow */
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(255, 235, 225, 0.16) 4px, transparent 4.5px),
+        radial-gradient(circle at 42px 36px, rgba(255, 215, 205, 0.1) 3px, transparent 3.5px);
+      background-size: 56px 56px;
+    }
+    .cal-dz .cal-bg-glow {
+      background:
+        radial-gradient(55% 45% at 78% 10%, rgba(255, 190, 150, 0.3) 0%, transparent 70%),
+        radial-gradient(45% 35% at 8% 92%, rgba(190, 150, 255, 0.2) 0%, transparent 70%);
+    }
+
     /* Rising incense smoke */
     .cal-smoke {
       position: absolute;
@@ -580,6 +623,156 @@
           </p>
         </div>
       </section>
+
+      <!-- ============ 清明 · 二十四节气 ============ -->
+      <section class="cal-card cal-qm" id="card-qm">
+        <div class="cal-bg" aria-hidden="true"></div>
+        <div class="cal-bg-pattern" aria-hidden="true"></div>
+        <div class="cal-bg-glow" aria-hidden="true"></div>
+
+        <div class="cal-card-body">
+          <div class="cal-head">
+            <div>
+              <p class="cal-eyebrow" data-i18n="calendar.qm_eyebrow">// festival</p>
+              <h2 class="cal-name">
+                <span data-i18n="calendar.qm_name"></span>
+                <span class="cal-name-zh">清明 · 二十四节气</span>
+              </h2>
+              <p class="cal-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                <span id="qm-badge">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="cal-countdown" id="qm-countdown">
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="d">--</span><span class="cal-unit-label" data-i18n="calendar.u_days">Days</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="h">--</span><span class="cal-unit-label" data-i18n="calendar.u_hours">Hours</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="m">--</span><span class="cal-unit-label" data-i18n="calendar.u_mins">Mins</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="s">--</span><span class="cal-unit-label" data-i18n="calendar.u_secs">Secs</span></div>
+          </div>
+
+          <p class="cal-today-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"/></svg>
+            <span data-i18n="calendar.qm_today"></span>
+          </p>
+
+          <div class="cal-target">
+            <p class="cal-target-day" id="qm-day">—</p>
+            <p class="cal-target-meta" id="qm-meta">—</p>
+          </div>
+
+          <details class="cal-list">
+            <summary>
+              <span data-i18n="calendar.next10">Next 10 years</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="cal-rows" id="qm-rows"></div>
+          </details>
+
+          <p class="cal-note" data-i18n-html="calendar.qm_note"></p>
+        </div>
+      </section>
+
+      <!-- ============ 端午节 · 农历五月初五 ============ -->
+      <section class="cal-card cal-dw" id="card-dw">
+        <div class="cal-bg" aria-hidden="true"></div>
+        <div class="cal-bg-pattern" aria-hidden="true"></div>
+        <div class="cal-bg-glow" aria-hidden="true"></div>
+
+        <div class="cal-card-body">
+          <div class="cal-head">
+            <div>
+              <p class="cal-eyebrow" data-i18n="calendar.dw_eyebrow">// festival</p>
+              <h2 class="cal-name">
+                <span data-i18n="calendar.dw_name"></span>
+                <span class="cal-name-zh">端午节 · 农历五月初五</span>
+              </h2>
+              <p class="cal-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                <span id="dw-badge">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="cal-countdown" id="dw-countdown">
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="d">--</span><span class="cal-unit-label" data-i18n="calendar.u_days">Days</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="h">--</span><span class="cal-unit-label" data-i18n="calendar.u_hours">Hours</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="m">--</span><span class="cal-unit-label" data-i18n="calendar.u_mins">Mins</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="s">--</span><span class="cal-unit-label" data-i18n="calendar.u_secs">Secs</span></div>
+          </div>
+
+          <p class="cal-today-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"/></svg>
+            <span data-i18n="calendar.dw_today"></span>
+          </p>
+
+          <div class="cal-target">
+            <p class="cal-target-day" id="dw-day">—</p>
+            <p class="cal-target-meta" id="dw-meta">—</p>
+          </div>
+
+          <details class="cal-list">
+            <summary>
+              <span data-i18n="calendar.next10">Next 10 years</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="cal-rows" id="dw-rows"></div>
+          </details>
+
+          <p class="cal-note" data-i18n-html="calendar.dw_note"></p>
+        </div>
+      </section>
+
+      <!-- ============ 冬至 · 二十四节气 ============ -->
+      <section class="cal-card cal-dz" id="card-dz">
+        <div class="cal-bg" aria-hidden="true"></div>
+        <div class="cal-bg-pattern" aria-hidden="true"></div>
+        <div class="cal-bg-glow" aria-hidden="true"></div>
+
+        <div class="cal-card-body">
+          <div class="cal-head">
+            <div>
+              <p class="cal-eyebrow" data-i18n="calendar.dz_eyebrow">// festival</p>
+              <h2 class="cal-name">
+                <span data-i18n="calendar.dz_name"></span>
+                <span class="cal-name-zh">冬至 · 二十四节气</span>
+              </h2>
+              <p class="cal-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                <span id="dz-badge">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="cal-countdown" id="dz-countdown">
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="d">--</span><span class="cal-unit-label" data-i18n="calendar.u_days">Days</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="h">--</span><span class="cal-unit-label" data-i18n="calendar.u_hours">Hours</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="m">--</span><span class="cal-unit-label" data-i18n="calendar.u_mins">Mins</span></div>
+            <div class="cal-unit"><span class="cal-unit-num" data-unit="s">--</span><span class="cal-unit-label" data-i18n="calendar.u_secs">Secs</span></div>
+          </div>
+
+          <p class="cal-today-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"/></svg>
+            <span data-i18n="calendar.dz_today"></span>
+          </p>
+
+          <div class="cal-target">
+            <p class="cal-target-day" id="dz-day">—</p>
+            <p class="cal-target-meta" id="dz-meta">—</p>
+          </div>
+
+          <details class="cal-list">
+            <summary>
+              <span data-i18n="calendar.next10">Next 10 years</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="cal-rows" id="dz-rows"></div>
+          </details>
+
+          <p class="cal-note" data-i18n-html="calendar.dz_note"></p>
+        </div>
+      </section>
     </div>
 
     <p class="cal-how" data-i18n-html="calendar.how">
@@ -613,8 +806,8 @@
     /* ------------------------------------------------------------------
        Lunar countdown.
 
-       Dates are never hardcoded: the only fixed things are the two lunar
-       rules (正月初一 and 十月廿九). Everything else — Gregorian date,
+       Dates are never hardcoded: the only fixed things are the rules (lunar
+       正月初一, 五月初五, 十月廿九 and the solar terms 清明 and 冬至). Everything else — Gregorian date,
        weekday, zodiac — is computed by lunar-javascript at runtime, so an
        occurrence that has already passed simply drops out of the list.
        ------------------------------------------------------------------ */
@@ -626,7 +819,11 @@
       // Lunar rules: [lunar month, lunar day]
       const FESTIVALS = {
         cny: { month: 1, day: 1 },
+        dw: { month: 5, day: 5 },
         df: { month: 10, day: 29 },
+        // Solar terms: found by scanning a short window of Gregorian days for the term name.
+        qm: { term: '清明', month: 4, from: 3, to: 6 },
+        dz: { term: '冬至', month: 12, from: 20, to: 23 },
       };
 
       const LOCALES = { en: 'en-GB', zh: 'zh-CN', id: 'id-ID' };
@@ -647,22 +844,36 @@
         return typeof v === 'string' ? v : fallback;
       }
 
-      // All occurrences of a lunar rule that have not finished yet, soonest first.
+      // Next 10 occurrences of a rule that have not finished yet, soonest first.
+      // Lunar rules scan lunar years; solar-term rules scan Gregorian years.
       function occurrences(rule) {
         const now = Date.now();
         const from = wibYearNow() - 1; // -1: a late-year date may still be ahead
         const out = [];
-        for (let ly = from; ly <= from + HORIZON + 1; ly++) {
+        const push = (lunar, solar) => {
+          const start = wibMidnight(solar.getYear(), solar.getMonth(), solar.getDay());
+          if (start.getTime() + DAY_MS <= now) return; // the whole day is over
+          out.push({ lunar: lunar, solar: solar, start: start });
+        };
+        for (let y = from; y <= from + HORIZON + 1; y++) {
+          if (rule.term) {
+            for (let d = rule.from; d <= rule.to; d++) {
+              const solar = Solar.fromYmd(y, rule.month, d);
+              const lunar = solar.getLunar();
+              if (lunar.getJieQi() === rule.term) {
+                push(lunar, solar);
+                break;
+              }
+            }
+            continue;
+          }
           let lunar;
           try {
-            lunar = Lunar.fromYmd(ly, rule.month, rule.day);
+            lunar = Lunar.fromYmd(y, rule.month, rule.day);
           } catch (e) {
             continue; // rule doesn't exist in this lunar year
           }
-          const solar = lunar.getSolar();
-          const start = wibMidnight(solar.getYear(), solar.getMonth(), solar.getDay());
-          if (start.getTime() + DAY_MS <= now) continue; // the whole day is over
-          out.push({ lunar: lunar, solar: solar, start: start });
+          push(lunar, lunar.getSolar());
         }
         out.sort((a, b) => a.start - b.start);
         return out.slice(0, 10);
@@ -698,6 +909,9 @@
 
       const cards = [
         { key: 'cny', rule: FESTIVALS.cny, el: document.getElementById('card-cny'), rowsEl: document.getElementById('cny-rows'), dayEl: document.getElementById('cny-day'), metaEl: document.getElementById('cny-meta'), badgeEl: document.getElementById('cny-zodiac') },
+        { key: 'qm', rule: FESTIVALS.qm, el: document.getElementById('card-qm'), rowsEl: document.getElementById('qm-rows'), dayEl: document.getElementById('qm-day'), metaEl: document.getElementById('qm-meta'), badgeEl: document.getElementById('qm-badge') },
+        { key: 'dw', rule: FESTIVALS.dw, el: document.getElementById('card-dw'), rowsEl: document.getElementById('dw-rows'), dayEl: document.getElementById('dw-day'), metaEl: document.getElementById('dw-meta'), badgeEl: document.getElementById('dw-badge') },
+        { key: 'dz', rule: FESTIVALS.dz, el: document.getElementById('card-dz'), rowsEl: document.getElementById('dz-rows'), dayEl: document.getElementById('dz-day'), metaEl: document.getElementById('dz-meta'), badgeEl: document.getElementById('dz-badge') },
         { key: 'df', rule: FESTIVALS.df, el: document.getElementById('card-df'), rowsEl: document.getElementById('df-rows'), dayEl: document.getElementById('df-day'), metaEl: document.getElementById('df-meta'), badgeEl: document.getElementById('df-lunar') },
       ];
 
@@ -720,12 +934,16 @@
             c.badgeEl.textContent = t('calendar.zodiac_fmt', '{gz} · Year of the {animal}')
               .replace('{gz}', next.lunar.getYearInGanZhi())
               .replace('{animal}', t('calendar.zodiac.' + animalZh, animalZh));
+          } else if (c.rule.term) {
+            c.badgeEl.textContent = t('calendar.term_fmt', '{zh} · Solar term').replace('{zh}', c.rule.term);
+          } else if (c.key === 'dw') {
+            c.badgeEl.textContent = lunarLabel + ' · ' + zodiacLabel(next);
           } else {
             c.badgeEl.textContent = nthLabel(next) + ' · ' + lunarLabel;
           }
 
           c.dayEl.textContent = formatDay(next.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-          c.metaEl.textContent = next.solar.toYmd() + ' · ' + lunarLabel + ' · 00:00 WIB';
+          c.metaEl.textContent = next.solar.toYmd() + ' · ' + (c.rule.term || lunarLabel) + ' · 00:00 WIB';
 
           c.rowsEl.innerHTML = '';
           c.items.forEach((item, i) => {
@@ -746,10 +964,12 @@
             awayEl.className = 'cal-row-away';
             awayEl.textContent =
               away <= 0 ? t('calendar.today_short', 'today') : away + ' ' + t('calendar.days_short', 'days');
-            const tag = document.createElement('span');
-            tag.className = 'cal-row-weekday';
-            tag.textContent = c.key === 'cny' ? zodiacLabel(item) : nthLabel(item);
-            date.appendChild(tag);
+            if (!c.rule.term) {
+              const tag = document.createElement('span');
+              tag.className = 'cal-row-weekday';
+              tag.textContent = c.key === 'df' ? nthLabel(item) : zodiacLabel(item);
+              date.appendChild(tag);
+            }
             row.append(year, date, awayEl);
             c.rowsEl.appendChild(row);
           });
