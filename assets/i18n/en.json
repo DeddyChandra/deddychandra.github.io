@@ -225,6 +225,7 @@
     "days_short": "days",
     "today_short": "today",
     "zodiac_fmt": "{gz} · Year of the {animal}",
+    "df_nth_fmt": "{n} birthday",
     "zodiac": {
       "鼠": "Rat",
       "牛": "Ox",
