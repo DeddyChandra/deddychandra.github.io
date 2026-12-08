@@ -257,7 +257,11 @@
     "dz_note": "<strong>冬至</strong> adalah titik balik matahari musim dingin, hari terpendek dalam setahun, pada 21 atau 22 Desember. Keluarga berkumpul menyantap <strong>tang yuan (汤圆)</strong> — bola ketan dalam kuah jahe manis, bulat sebagai lambang kebersamaan — dan konon setiap orang bertambah usia satu tahun. Yin berada di puncaknya dan yang mulai kembali.",
     "dz_today": "冬至快乐 — hari ini!",
     "kongzi_fmt": "{n} Kongzili",
-    "df_nth_label": "ulang tahun"
+    "df_nth_label": "ulang tahun",
+    "this_year": "Tahun ini",
+    "last_year": "Tahun lalu",
+    "upcoming": "Berikutnya",
+    "passed": "sudah lewat"
   },
   "games": {
     "eyebrow": "// game",
