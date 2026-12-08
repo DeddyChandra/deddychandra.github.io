@@ -243,7 +243,11 @@
     "dz_note": "<strong>冬至</strong>是冬天的至点，一年中白昼最短的一天，在阳历 12 月 21 日或 22 日。一家人团聚吃<strong>汤圆</strong>——糯米丸子配甜姜汤，圆圆代表团圆——据说吃了汤圆就长了一岁。此时阴气最盛，阳气开始回升。",
     "dz_today": "冬至快乐 — 就是今天！",
     "kongzi_fmt": "孔子历 {n} 年",
-    "df_nth_label": "圣诞"
+    "df_nth_label": "圣诞",
+    "this_year": "今年",
+    "last_year": "去年",
+    "upcoming": "下一个",
+    "passed": "已过"
   },
   "games": {
     "eyebrow": "// 游戏",

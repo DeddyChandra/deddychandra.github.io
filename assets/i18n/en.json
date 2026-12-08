@@ -257,7 +257,11 @@
     "dz_note": "<strong>冬至</strong> is the winter solstice, the shortest day of the year, on 21 or 22 December. Families gather to eat <strong>tang yuan (汤圆)</strong> — glutinous rice balls in sweet ginger soup, round for reunion — and it is said everyone grows a year older. Yin is at its peak and yang begins to return.",
     "dz_today": "冬至快乐 — it's today!",
     "kongzi_fmt": "{n} Kongzili",
-    "df_nth_label": "birthday"
+    "df_nth_label": "birthday",
+    "this_year": "This year",
+    "last_year": "Last year",
+    "upcoming": "Upcoming",
+    "passed": "passed"
   },
   "games": {
     "eyebrow": "// games",
