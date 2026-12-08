@@ -225,6 +225,7 @@
     "days_short": "天后",
     "today_short": "今天",
     "zodiac_fmt": "{gz} · {animal}年",
+    "df_nth_fmt": "第{n}个圣诞",
     "today_cny": "新年快乐 — 就是今天!",
     "today_df": "大峰祖师圣诞 — 就是今天!",
     "how": "<strong>实现方式:</strong>日期在页面加载时由 <a href=\"https://github.com/6tail/lunar-javascript\" target=\"_blank\" rel=\"noopener\">lunar-javascript</a> 推算 — 春节为<code>农历正月初一</code>,大峰祖师圣诞为<code>农历十月廿九</code>。没有任何写死的日期,已过去的自动移除,并始终显示未来十次。倒计时目标为各日期的 <code>00:00 WIB</code>,与你设备的时区无关。"

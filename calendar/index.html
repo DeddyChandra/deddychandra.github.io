@@ -668,6 +668,25 @@
         return out.slice(0, 10);
       }
 
+      // Song Dafeng Zushi was born in lunar year 1039 CE → birthday count per lunar year.
+      // Lunar year 2026 = 66th, so 2027 = 67th.
+      const DF_FIRST_OFFSET = 1960; // lunar year - 1960 = Nth birthday
+      function ordinal(n) {
+        if (lang() !== 'en') return String(n);
+        const v = n % 100;
+        const sfx = v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+        return n + sfx;
+      }
+      function nthLabel(item) {
+        return t('calendar.df_nth_fmt', '{n} birthday').replace('{n}', ordinal(item.lunar.getYear() - DF_FIRST_OFFSET));
+      }
+      function zodiacLabel(item) {
+        const zh = item.lunar.getYearShengXiao();
+        return t('calendar.zodiac_fmt', '{gz} · Year of the {animal}')
+          .replace('{gz}', item.lunar.getYearInGanZhi())
+          .replace('{animal}', t('calendar.zodiac.' + zh, zh));
+      }
+
       // Localized "Monday, 7 December 2026", rendered in WIB.
       function formatDay(date, opts) {
         return new Intl.DateTimeFormat(LOCALES[lang()], Object.assign({ timeZone: TZ }, opts)).format(date);
@@ -702,7 +721,7 @@
               .replace('{gz}', next.lunar.getYearInGanZhi())
               .replace('{animal}', t('calendar.zodiac.' + animalZh, animalZh));
           } else {
-            c.badgeEl.textContent = lunarLabel;
+            c.badgeEl.textContent = nthLabel(next) + ' · ' + lunarLabel;
           }
 
           c.dayEl.textContent = formatDay(next.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -727,6 +746,10 @@
             awayEl.className = 'cal-row-away';
             awayEl.textContent =
               away <= 0 ? t('calendar.today_short', 'today') : away + ' ' + t('calendar.days_short', 'days');
+            const tag = document.createElement('span');
+            tag.className = 'cal-row-weekday';
+            tag.textContent = c.key === 'cny' ? zodiacLabel(item) : nthLabel(item);
+            date.appendChild(tag);
             row.append(year, date, awayEl);
             c.rowsEl.appendChild(row);
           });

@@ -225,6 +225,7 @@
     "days_short": "hari lagi",
     "today_short": "hari ini",
     "zodiac_fmt": "{gz} · Tahun {animal}",
+    "df_nth_fmt": "Ulang tahun ke-{n}",
     "zodiac": {
       "鼠": "Tikus",
       "牛": "Kerbau",
