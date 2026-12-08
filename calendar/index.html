@@ -234,6 +234,54 @@
     }
     .cal-rule svg { width: 13px; height: 13px; flex: none; }
 
+    /* Feature line: big zodiac icon + Kongzili year (CNY), big Nth-birthday numeral (大峰祖师) */
+    .cal-feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .cal-feature-icon {
+      font-size: clamp(2.8rem, 9vw, 3.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+    }
+    .cal-feature-main {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ffd68a;
+      letter-spacing: -0.01em;
+    }
+    .cal-feature-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.8;
+      letter-spacing: 0;
+    }
+    .cal-feature-num {
+      font-family: var(--font-mono);
+      font-size: clamp(3.6rem, 13vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #f3d9a4;
+      text-shadow: 0 0 28px rgba(212, 175, 118, 0.45);
+    }
+    .cal-feature-num small {
+      font-size: 0.34em;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin: 0 2px;
+      vertical-align: top;
+      position: relative;
+      top: 0.35em;
+    }
+    .cal-row-icon { margin-right: 4px; }
+
     /* Portrait (大峰祖师) */
     .cal-portrait {
       flex: none;
@@ -522,6 +570,10 @@
                 <span data-i18n="calendar.cny_name">Chinese New Year</span>
                 <span class="cal-name-zh">春节 · 农历正月初一</span>
               </h2>
+              <div class="cal-feature">
+                <span class="cal-feature-icon" id="cny-icon" aria-hidden="true"></span>
+                <span class="cal-feature-main"><span id="cny-kongzi">—</span><span class="cal-feature-sub" id="cny-kongzi-sub"></span></span>
+              </div>
               <p class="cal-rule">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
                 <span id="cny-zodiac">—</span>
@@ -586,6 +638,10 @@
                 <span data-i18n="calendar.df_name">Song Dafeng Zushi's Birthday</span>
                 <span class="cal-name-zh">大峰祖师圣诞 · 农历十月廿九</span>
               </h2>
+              <div class="cal-feature">
+                <span class="cal-feature-num" id="df-big">—</span>
+                <span class="cal-feature-main"><span class="cal-feature-sub" id="df-big-label" style="margin-top:0;font-size:1rem"></span></span>
+              </div>
               <p class="cal-rule">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
                 <span id="df-lunar">—</span>
@@ -891,6 +947,29 @@
       function nthLabel(item) {
         return t('calendar.df_nth_fmt', '{n} birthday').replace('{n}', ordinal(item.lunar.getYear() - DF_FIRST_OFFSET));
       }
+      const ZODIAC_ICON = { '鼠': '🐭', '牛': '🐮', '虎': '🐯', '兔': '🐰', '龙': '🐲', '蛇': '🐍', '马': '🐴', '羊': '🐐', '猴': '🐵', '鸡': '🐔', '狗': '🐶', '猪': '🐷' };
+      const KONGZI_OFFSET = 551; // Kongzili year = lunar year + 551 (2027 → 2578)
+      const zodiacIcon = (item) => ZODIAC_ICON[item.lunar.getYearShengXiao()] || '';
+      const kongziYear = (item) => item.lunar.getYear() + KONGZI_OFFSET;
+      function kongziLabel(item) {
+        return t('calendar.kongzi_fmt', '{n} Kongzili').replace('{n}', kongziYear(item));
+      }
+      // Big "67th" / "ke-67" / "第67个" numeral.
+      function renderBig(el, n) {
+        el.textContent = '';
+        const L = lang();
+        const small = (txt) => {
+          const s = document.createElement('small');
+          s.textContent = txt;
+          return s;
+        };
+        if (L === 'zh') el.append(small('第'), String(n), small('个'));
+        else if (L === 'id') el.append(small('ke-'), String(n));
+        else {
+          const o = ordinal(n);
+          el.append(String(n), small(o.slice(String(n).length)));
+        }
+      }
       function zodiacLabel(item) {
         const zh = item.lunar.getYearShengXiao();
         return t('calendar.zodiac_fmt', '{gz} · Year of the {animal}')
@@ -931,6 +1010,9 @@
           if (c.key === 'cny') {
             // e.g. "丁未 · Year of the Goat" / "丁未 · 羊年" / "丁未 · Tahun Kambing"
             const animalZh = next.lunar.getYearShengXiao();
+            document.getElementById('cny-icon').textContent = zodiacIcon(next);
+            document.getElementById('cny-kongzi').textContent = kongziLabel(next);
+            document.getElementById('cny-kongzi-sub').textContent = '孔子历';
             c.badgeEl.textContent = t('calendar.zodiac_fmt', '{gz} · Year of the {animal}')
               .replace('{gz}', next.lunar.getYearInGanZhi())
               .replace('{animal}', t('calendar.zodiac.' + animalZh, animalZh));
@@ -939,7 +1021,9 @@
           } else if (c.key === 'dw') {
             c.badgeEl.textContent = lunarLabel + ' · ' + zodiacLabel(next);
           } else {
-            c.badgeEl.textContent = nthLabel(next) + ' · ' + lunarLabel;
+            renderBig(document.getElementById('df-big'), next.lunar.getYear() - DF_FIRST_OFFSET);
+            document.getElementById('df-big-label').textContent = t('calendar.df_nth_label', 'birthday');
+            c.badgeEl.textContent = lunarLabel;
           }
 
           c.dayEl.textContent = formatDay(next.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -967,8 +1051,14 @@
             if (!c.rule.term) {
               const tag = document.createElement('span');
               tag.className = 'cal-row-weekday';
-              tag.textContent = c.key === 'df' ? nthLabel(item) : zodiacLabel(item);
+              tag.textContent = c.key === 'df' ? nthLabel(item) : (c.key === 'cny' ? zodiacIcon(item) + ' ' : '') + zodiacLabel(item);
               date.appendChild(tag);
+              if (c.key === 'cny') {
+                const kz = document.createElement('span');
+                kz.className = 'cal-row-weekday';
+                kz.textContent = kongziLabel(item);
+                date.appendChild(kz);
+              }
             }
             row.append(year, date, awayEl);
             c.rowsEl.appendChild(row);
